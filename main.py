@@ -15,10 +15,10 @@ def softmax(logits: list[float], temp: float) -> list[float]:
     return [exp / total for exp in exps]
 
 # --- Load the data ---
-def read_book():
-    if not os.path.isfile("sherlock.txt"):
+def read_book(file: str):
+    if not os.path.isfile(file):
         raise ValueError("Book file does not exist")
-    with open("sherlock.txt", encoding="utf-8")as f:
+    with open(file, encoding="utf-8")as f:
         book = f.read()
     return book
 
@@ -75,7 +75,7 @@ def forced_fraction(counts: dict) -> float:
 
 if __name__ == '__main__':
     # Load, count, then generate at a few temperatures and compare.
-    book = read_book()
+    book = read_book("sherlock.txt")
     count1 = count_pairs(book, 1)
     count2 = count_pairs(book, 2)
     count3 = count_pairs(book, 4)
